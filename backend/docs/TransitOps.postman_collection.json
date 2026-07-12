@@ -1,0 +1,381 @@
+{
+  "info": {
+    "name": "TransitOps Backend",
+    "_postman_id": "transitops-backend-collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api/v1" },
+    { "key": "token", "value": "" },
+    { "key": "userId", "value": "1" },
+    { "key": "vehicleId", "value": "1" },
+    { "key": "driverId", "value": "1" },
+    { "key": "tripId", "value": "1" },
+    { "key": "maintenanceId", "value": "1" },
+    { "key": "fuelLogId", "value": "1" },
+    { "key": "expenseId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@transitops.local\",\n  \"password\": \"Admin@123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{baseUrl}}/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Dispatcher One\",\n  \"email\": \"dispatcher1@transitops.local\",\n  \"password\": \"Password@123\",\n  \"role\": \"dispatcher\",\n  \"phone\": \"9876543210\",\n  \"isActive\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Me",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/auth/me"
+          }
+        },
+        {
+          "name": "Change Password",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{baseUrl}}/auth/change-password",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"Admin@123\",\n  \"newPassword\": \"Admin@123\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        { "name": "List Users", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/users?page=1&limit=10" } },
+        { "name": "Get User", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/users/{{userId}}" } },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{baseUrl}}/users/{{userId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Dispatcher Updated\",\n  \"role\": \"dispatcher\",\n  \"phone\": \"9876543211\",\n  \"isActive\": true\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Vehicles",
+      "item": [
+        {
+          "name": "Create Vehicle",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{baseUrl}}/vehicles",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"registrationNumber\": \"KA01AB1234\",\n  \"type\": \"truck\",\n  \"make\": \"Tata\",\n  \"model\": \"Ultra\",\n  \"manufactureYear\": 2022,\n  \"capacityKg\": 10000,\n  \"fuelType\": \"diesel\",\n  \"assignedDepot\": \"Bangalore Yard\"\n}"
+            }
+          }
+        },
+        { "name": "List Vehicles", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/vehicles?search=KA01&page=1&limit=10" } },
+        { "name": "Get Vehicle", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/vehicles/{{vehicleId}}" } },
+        {
+          "name": "Update Vehicle",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{baseUrl}}/vehicles/{{vehicleId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"odometerKm\": 12000,\n  \"assignedDepot\": \"Hubli Yard\"\n}"
+            }
+          }
+        },
+        { "name": "Archive Vehicle", "request": { "method": "DELETE", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/vehicles/{{vehicleId}}" } }
+      ]
+    },
+    {
+      "name": "Drivers",
+      "item": [
+        {
+          "name": "Create Driver",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{baseUrl}}/drivers",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Ravi Kumar\",\n  \"employeeId\": \"DRV001\",\n  \"phone\": \"9123456789\",\n  \"licenseNumber\": \"DL12345678\",\n  \"licenseExpiry\": \"2030-12-31\",\n  \"dateOfJoining\": \"2024-01-10\"\n}"
+            }
+          }
+        },
+        { "name": "List Drivers", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/drivers?page=1&limit=10" } },
+        { "name": "Get Driver", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/drivers/{{driverId}}" } },
+        {
+          "name": "Update Driver",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{baseUrl}}/drivers/{{driverId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"address\": \"Bangalore, Karnataka\",\n  \"status\": \"available\"\n}"
+            }
+          }
+        },
+        { "name": "Archive Driver", "request": { "method": "DELETE", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/drivers/{{driverId}}" } }
+      ]
+    },
+    {
+      "name": "Trips",
+      "item": [
+        {
+          "name": "Create Trip",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{baseUrl}}/trips",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vehicleId\": {{vehicleId}},\n  \"driverId\": {{driverId}},\n  \"origin\": \"Bangalore\",\n  \"destination\": \"Mysore\",\n  \"cargoType\": \"electronics\",\n  \"cargoWeightKg\": 5000,\n  \"distanceKm\": 150,\n  \"scheduledStart\": \"2026-07-12T10:00:00.000Z\",\n  \"scheduledEnd\": \"2026-07-12T16:00:00.000Z\",\n  \"notes\": \"Handle with care\"\n}"
+            }
+          }
+        },
+        { "name": "List Trips", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/trips?page=1&limit=10&status=scheduled" } },
+        { "name": "Get Trip", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/trips/{{tripId}}" } },
+        {
+          "name": "Update Trip",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{baseUrl}}/trips/{{tripId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"notes\": \"Updated before dispatch\"\n}"
+            }
+          }
+        },
+        { "name": "Dispatch Trip", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/trips/{{tripId}}/dispatch" } },
+        {
+          "name": "Complete Trip",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{baseUrl}}/trips/{{tripId}}/complete",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"notes\": \"Delivered successfully\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Cancel Trip",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{baseUrl}}/trips/{{tripId}}/cancel",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Customer postponed delivery\"\n}"
+            }
+          }
+        },
+        { "name": "Delete Trip", "request": { "method": "DELETE", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/trips/{{tripId}}" } }
+      ]
+    },
+    {
+      "name": "Maintenance",
+      "item": [
+        {
+          "name": "Open Maintenance",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{baseUrl}}/maintenance",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vehicleId\": {{vehicleId}},\n  \"type\": \"preventive\",\n  \"issue\": \"Periodic inspection\",\n  \"cost\": 1000,\n  \"vendor\": \"FleetCare\"\n}"
+            }
+          }
+        },
+        { "name": "List Maintenance", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/maintenance?page=1&limit=10" } },
+        { "name": "Get Maintenance", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/maintenance/{{maintenanceId}}" } },
+        {
+          "name": "Update Maintenance",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{baseUrl}}/maintenance/{{maintenanceId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"notes\": \"Mechanic assigned\",\n  \"status\": \"in_progress\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Close Maintenance",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{baseUrl}}/maintenance/{{maintenanceId}}/close",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cost\": 1500,\n  \"notes\": \"Maintenance completed\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fuel Logs",
+      "item": [
+        {
+          "name": "Create Fuel Log",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{baseUrl}}/fuel-logs",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vehicleId\": {{vehicleId}},\n  \"driverId\": {{driverId}},\n  \"tripId\": {{tripId}},\n  \"fuelVolumeLiters\": 40,\n  \"cost\": 3800,\n  \"odometerKm\": 12100,\n  \"filledAt\": \"2026-07-12T12:30:00.000Z\",\n  \"stationName\": \"Indian Oil\"\n}"
+            }
+          }
+        },
+        { "name": "List Fuel Logs", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/fuel-logs?page=1&limit=10" } },
+        { "name": "Get Fuel Log", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/fuel-logs/{{fuelLogId}}" } },
+        {
+          "name": "Update Fuel Log",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{baseUrl}}/fuel-logs/{{fuelLogId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"notes\": \"Updated after bill reconciliation\"\n}"
+            }
+          }
+        },
+        { "name": "Delete Fuel Log", "request": { "method": "DELETE", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/fuel-logs/{{fuelLogId}}" } }
+      ]
+    },
+    {
+      "name": "Expenses",
+      "item": [
+        {
+          "name": "Create Expense",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{baseUrl}}/expenses",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category\": \"toll\",\n  \"vehicleId\": {{vehicleId}},\n  \"driverId\": {{driverId}},\n  \"tripId\": {{tripId}},\n  \"amount\": 500,\n  \"expenseDate\": \"2026-07-12\",\n  \"vendor\": \"Expressway Plaza\",\n  \"description\": \"Highway toll\",\n  \"receiptNumber\": \"RCPT001\"\n}"
+            }
+          }
+        },
+        { "name": "List Expenses", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/expenses?page=1&limit=10" } },
+        { "name": "Get Expense", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/expenses/{{expenseId}}" } },
+        {
+          "name": "Update Expense",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{baseUrl}}/expenses/{{expenseId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Updated toll description\"\n}"
+            }
+          }
+        },
+        { "name": "Delete Expense", "request": { "method": "DELETE", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/expenses/{{expenseId}}" } }
+      ]
+    },
+    {
+      "name": "Dashboard and Search",
+      "item": [
+        { "name": "Dashboard Summary", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/dashboard/summary" } },
+        { "name": "Fleet Utilization", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/dashboard/fleet-utilization" } },
+        { "name": "Fuel Efficiency", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/dashboard/fuel-efficiency" } },
+        { "name": "Vehicle ROI", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/dashboard/vehicle-roi" } },
+        { "name": "Global Search", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/search/global?term=KA01" } },
+        { "name": "Filter Options", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/search/filters" } }
+      ]
+    }
+  ]
+}
