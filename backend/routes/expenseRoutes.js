@@ -23,7 +23,7 @@ router.use(authenticate);
 
 router
   .route("/")
-  .post(authorize(ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.ACCOUNTANT), expenseBodyValidator, validateRequest, postExpense)
+  .post(authorize(ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.ACCOUNTANT, ROLES.FLEET_MANAGER), expenseBodyValidator, validateRequest, postExpense)
   .get(authorize(ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.ACCOUNTANT, ROLES.VIEWER, ROLES.DRIVER), expenseListValidator, validateRequest, getExpenses);
 
 router

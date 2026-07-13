@@ -28,7 +28,7 @@ router.use(authenticate);
 
 router
   .route("/")
-  .post(authorize(ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.DISPATCHER), tripBodyValidator, validateRequest, postTrip)
+  .post(authorize(ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.DISPATCHER, ROLES.FLEET_MANAGER), tripBodyValidator, validateRequest, postTrip)
   .get(authorize(ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.DISPATCHER, ROLES.FLEET_MANAGER, ROLES.VIEWER, ROLES.DRIVER), tripListValidator, validateRequest, getTrips);
 
 router.post("/:id/dispatch", authorize(ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.DISPATCHER), tripIdValidator, validateRequest, postDispatchTrip);
